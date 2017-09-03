@@ -74,7 +74,7 @@ consumed item: 3
 consumed item: 4
 ```
 
-As you can see from the output, _lazy_ sequences emit elements "just in time", not until they are needed. Greedy iterations forces you to build a structure in memory up front, before you iterate it. Large sequences consume memory, though it's not necessarily contiguous (big blocks) in ECMAScript.
+As you can see from the output, _lazy_ sequences emit elements "just in time", not until they are needed. Greedy iterations force you to build a structure in memory up front, before you iterate over it. Large sequences consume memory, whereas lazy sequences don't need to.
 
 Lazy iteration shines over very long sequences. You can envision a generator running over millions of records without needing an `Array` for storage. This is an efficient way to process large amounts of data. One use case is repeating operations over a date/time range. Every time through a generator loop, you can create a date/time value as an offset of the last or starting time.
 
