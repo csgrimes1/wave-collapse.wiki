@@ -1,0 +1,9 @@
+### About
+
+ECMAScript has progressed from a sketchy language with strange variable scoping to a rich ecosystem that nurtures functional programming. Its untyped nature makes it easy to handle lists without _generics_, and I'm often surprised at how infrequently type conversion causes errors in my code. 
+
+The introduction of _generators_ moved the language forward in capability. Generators are _lazy_ - that is, they do not emit a list element until a consumer asks for it. This is the analogy behind the name _wave-collapse_, since a quantum object does not collapse into a measurable state until an observer attempts to measure it. Generators in ECMAScript are questionably _functional_ since they generally rely on mutability, but pragmatists may accept small, isolated use of mutation. In fact, this library does use mutation, hiding it away so that it is not necessary for the library's users to be anything but immutable.
+
+I gave consideration to writing an immutable generator pattern using pseudo-tail recursion. I thought this to be out of scope and worthy of its own library. This could be future work, or the ECMAScript standard may beat me to it!
+
+Generators, once again, make lazy iteration possible as a language feature. However, many of the goodies that come along with lazy iteration are missing. The _map_, _reduce_, and _filter_ operations provide immutable transformations of _Array_ instances, but they are not supported at a lower level. This lower level I refer to is the _Iterator_ interface. This API implements a _mixin_ around any _Iterable_ or _Iterator_ to support features present in other languages, such as _flatten_, _skip_, _take_, and the previously mentioned methods.
