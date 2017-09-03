@@ -21,4 +21,33 @@ Generators, once again, make lazy iteration possible as a language feature. Howe
 
 In addition to lack of _transformer_ methods for _Iterator_s, ECMAScript also lacks any way to consume lists or sequences of _Promises_ in a series pattern. The `for(item of list)` and `Array.from()` semantics operate in a series, but they are synchronous. The _wave-collapse_ library introduces a familiar, monadic semantic to start consumption of lists and sequences, and it can consume either synchronously or asynchronously.
 
+```javascript
+> waveCollapse.iterateOver([Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)])
+  .map(x => 2 * x)
+  .reduce(waveCollapse.toArray)
+  .then(result => console.log('result:', result));
+//console output:
+> result: [ 2, 4, 6 ]
+```
+_Figure 2: asynchronous iteration_
+
 The _map_ and _filter_ methods over an _Iterator_ provide a solution for [_list comprehension_](https://en.wikipedia.org/wiki/List_comprehension). The Scala language's _for_ semantic takes comprehensions a step further. It allows you to apply comprehension semantics over all combinations of two or more lists.
+
+```javascript
+> waveCollapse.combinations(['a','b','c'])
+  .with([1,2,3,4])
+  .filter((letter,number) => number % 3 !==0)
+  .reduce(waveCollapse.toArray)
+  .then(result => console.log('result:', result));
+//console output:
+result: [ [ 'a', 1 ],
+  [ 'a', 2 ],
+  [ 'a', 4 ],
+  [ 'b', 1 ],
+  [ 'b', 2 ],
+  [ 'b', 4 ],
+  [ 'c', 1 ],
+  [ 'c', 2 ],
+  [ 'c', 4 ] ]
+```
+_Figure 3: combinations_
