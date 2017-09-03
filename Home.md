@@ -4,7 +4,7 @@ ECMAScript has progressed from a sketchy language with strange variable scoping 
 
 A note on terminology: there are many terms I could use to describe collections of values. Some have precise mathematical meanings, such as _set_. Others, like _collection_ are more generic. I'm going to use the simple term _list_ to designate these collections of items. I'll use the term _sequence_ to designate list-like semantics calculated on the fly.
 
-The introduction of _generators_ moved the language forward in capability. Generators are _lazy_ sequences - that is, they do not emit a list element until a consumer asks for it. This is the analogy behind the name _wave-collapse_, since a quantum object does not collapse into a measurable state until an observer attempts to measure it. Generators in ECMAScript are questionably _functional_ since they generally rely on mutability (see _figure 1_), but pragmatists may accept small, isolated use of mutation. In fact, this library does use mutation, hiding it away so that it is not necessary for the library's users to be anything but immutable.
+The introduction of _generators_ moved the language forward in capability. Generators are _lazy_ sequences - that is, they do not emit a new element until a consumer asks for it. This is the analogy behind the name _wave-collapse_, since a quantum object does not collapse into a measurable state until an observer attempts to measure it. Generators in ECMAScript are questionably _functional_ since they generally rely on mutability (see _figure 1_), but pragmatists may accept small, isolated use of mutation. In fact, this library does use mutation, hiding it away so that it is not necessary for the library's users to be anything but immutable.
 
 ```
 function *gen () {
@@ -56,6 +56,6 @@ Notice the call to `.filter(...)`. The arguments are spread to one per list, pro
 
 #### Conclusion
 
-This is the idea behind the API. It gives the developer semantics to iterate over lists or lazy sequences. It can serialize asynchronous or synchronous lists without changing call syntax. It allows you to iterate over combinations similar to the Scala `for` comprehension. Finally, it never imposes mutability on the user, as immutability is a favored best practice in functional programming.
+This is the idea behind the API. It gives the developer semantics to iterate over and transform lists or lazy sequences. It can serialize asynchronous or synchronous lists without changing call syntax. It allows you to iterate over combinations similar to the Scala `for` comprehension. Finally, it never imposes mutability on the user, as immutability is a favored best practice in functional programming.
 
-I hope this idea is more than a mathematical abstraction, and I look forward to seeing it applied to real world use cases!
+I hope this library is more than a mathematical abstraction, and I look forward to seeing it applied to real world use cases!
