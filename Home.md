@@ -17,9 +17,9 @@ _Figure 1: mutability in a generator_
 
 I gave consideration to writing an immutable generator pattern using pseudo-tail recursion. I thought this to be out of scope and worthy of its own library. This could be future work, or the ECMAScript standard may beat me to it!
 
-Generators, once again, make lazy iteration possible as a language feature. However, many of the goodies that come along with lazy iteration are missing. The _map_, _reduce_, and _filter_ operations provide immutable transformations of _Array_ instances, but they are not supported at a lower level. This lower level I refer to is the _Iterator_ interface. The _wave-collapse_ API implements a _mixin_ around any _Iterable_ or _Iterator_ to support features present in other languages, such as _flatten_, _skip_, _take_, and the previously mentioned _transformer_ methods.
+Generators, once again, make lazy iteration possible as a language feature. However, many of the goodies that come along with lazy iteration are missing. The `map`, `reduce`, and `filter` operations provide immutable transformations of `Array` instances, but they are not supported at a lower level. This lower level I refer to is the `Iterator` interface. The _wave-collapse_ API implements a _mixin_ around any `Iterable` or `Iterator` to support features present in other languages, such as `flatten`, `skip`, `take`, and the previously mentioned _transformer_ methods.
 
-In addition to lack of _transformer_ methods for _Iterator_s, ECMAScript also lacks any way to consume lists or sequences of _Promises_ in a series pattern. The `for(item of list)` and `Array.from()` semantics operate in a series, but they are synchronous. The _wave-collapse_ library introduces a familiar, monadic semantic to start consumption of lists and sequences, and it can consume either synchronously or asynchronously.
+In addition to lack of _transformer_ methods for iterators, ECMAScript also lacks any way to consume lists or sequences of `Promise`s in a series pattern. The `for(item of list)` and `Array.from()` semantics operate in a series, but they are synchronous. The _wave-collapse_ library introduces a familiar, monadic semantic to start consumption of lists and sequences, and it can consume either synchronously or asynchronously.
 
 ```javascript
 > waveCollapse.iterateOver([Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)])
@@ -31,7 +31,7 @@ In addition to lack of _transformer_ methods for _Iterator_s, ECMAScript also la
 ```
 _Figure 2: asynchronous iteration_
 
-The _map_ and _filter_ methods over an _Iterator_ provide a solution for [_list comprehension_](https://en.wikipedia.org/wiki/List_comprehension). The Scala language's _for_ semantic takes comprehensions a step further. It allows you to apply comprehension semantics over all combinations of two or more lists.
+The _wave-collapse_ `map` and `filter` methods over an `Iterator` provide a solution for [_list comprehension_](https://en.wikipedia.org/wiki/List_comprehension). The Scala language's `for` semantic takes comprehensions a step further. It allows you to apply comprehension semantics over all combinations of two or more lists. The _wave-collapse_ API provides a solution to that problem without the terse semantics. See _figure 3_ below for an example.
 
 ```javascript
 > waveCollapse.combinations(['a','b','c'])
@@ -51,3 +51,11 @@ result: [ [ 'a', 1 ],
   [ 'c', 4 ] ]
 ```
 _Figure 3: combinations_
+
+Notice the call to `.filter(...)`. The arguments are spread to one per list, providing an intuitive way to predicate the output. It's also efficient, because early calls to filter will reduce the number of calls down the call chain, as some of the combinations will be eliminated.
+
+#### Conclusion
+
+This is the idea behind the API. It gives the developer semantics to iterate over lists or lazy sequences. It can serialize asynchronous or synchronous lists without changing call syntax. It allows you to iterate over combinations similar to the Scala `for` comprehension. Finally, it never imposes mutability on the user, as immutability is a favored best practice in functional programming.
+
+I hope this idea is more than a mathematical abstraction, and I look forward to seeing it applied to real world use cases!
