@@ -31,7 +31,7 @@ In addition to lack of _transformer_ methods for iterators, ECMAScript also lack
 ```
 _Figure 2: asynchronous iteration_
 
-The _wave-collapse_ `map` and `filter` methods over an `Iterator` provide a solution for [_list comprehension_](https://en.wikipedia.org/wiki/List_comprehension). The Scala language's `for` semantic takes comprehensions a step further. It allows you to apply comprehension semantics over all combinations of two or more lists. The _wave-collapse_ API provides a solution to that problem without the terse semantics. See _figure 3_ below for an example.
+The _wave-collapse_ `map` and `filter` methods over an `Iterator` provide a solution for [_list comprehension_](https://en.wikipedia.org/wiki/List_comprehension). The Scala language's `for` semantic takes comprehensions a step further. It allows you to apply comprehension semantics over all combinations of two or more lists. The _wave-collapse_ API provides a solution to that problem without the terse syntax employed by some functional languages. See _figure 3_ below for an example.
 
 ```javascript
 > waveCollapse.combinations(['a','b','c'])
