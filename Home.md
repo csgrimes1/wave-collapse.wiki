@@ -19,7 +19,7 @@ I gave consideration to writing an immutable generator pattern using pseudo-tail
 
 Generators, once again, make lazy iteration possible as a language feature. However, many of the goodies that come along with lazy iteration are missing. The `map`, `reduce`, and `filter` operations provide immutable transformations of `Array` instances, but they are not supported at a lower level. This lower level I refer to is the `Iterator` interface. The _wave-collapse_ API implements a _mixin_ around any `Iterable` or `Iterator` to support features present in other languages, such as `flatten`, `skip`, `take`, and the previously mentioned _transformer_ methods.
 
-In addition to lack of _transformer_ methods for iterators, ECMAScript also lacks any way to consume lists or sequences of `Promise`s in a series pattern. The `for(item of list)` and `Array.from()` semantics operate in a series, but they are synchronous. The _wave-collapse_ library introduces a familiar, monadic semantic to start consumption of lists and sequences, and it can consume either synchronously or asynchronously.
+In addition to lack of _transformer_ methods for iterators, ECMAScript also lacks any way to consume lists or sequences of `Promise`s in a series pattern. The `for(item of list)` and `Array.from()` semantics operate in a series, but they are synchronous. That is, they step through each promise in a list without waiting for its fulfillment. The _wave-collapse_ library introduces a familiar, monadic semantic to start consumption of lists and sequences, and it can consume serially on promises.
 
 ```javascript
 > waveCollapse.iterateOver([Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)])
